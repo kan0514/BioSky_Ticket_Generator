@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { ticketController } from '../controller/ticket.controller.js';
+import { validate } from '../middlewares/validate.js';
+import { createTicketSchema, updateTicketSchema } from '../validations/ticket.validation.js';
+const router = Router();
+router.get('/', ticketController.list);
+router.post('/', validate(createTicketSchema), ticketController.create);
+router.get('/:id', ticketController.get);
+router.patch('/:id', validate(updateTicketSchema), ticketController.update);
+export default router;
